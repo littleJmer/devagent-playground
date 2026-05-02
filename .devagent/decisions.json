@@ -80,6 +80,66 @@
       "status": "open",
       "taskId": "moo3aibxlttc/user-model",
       "createdAt": "2026-05-02T08:41:14.579Z"
+    },
+    {
+      "id": "d_moo3gd19igfs",
+      "question": "What HTTP status and shape should zod validation failures return?",
+      "choice": "400 with JSON body { error: \"ValidationError\", message, details: zodError.flatten() }",
+      "reasoning": "User specified 409 for the duplicate-email case but didn't specify validation failures. 400 is the conventional choice for malformed input, and exposing zod's flattened issues gives clients actionable field-level errors without leaking internals.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/register-endpoint",
+      "createdAt": "2026-05-02T08:42:56.637Z"
+    },
+    {
+      "id": "d_moo3gd19s80v",
+      "question": "Error response JSON shape across the app?",
+      "choice": "{ error: string, message: string, details?: unknown } — `error` is a short machine-readable code, `message` is human-readable",
+      "reasoning": "No prior shape existed in the repo. This pairs a stable code with a readable message and is broadly compatible with common API conventions; easy to extend with `details` for validation errors.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/register-endpoint",
+      "createdAt": "2026-05-02T08:42:56.637Z"
+    },
+    {
+      "id": "d_moo3gd19mnos",
+      "question": "Add a JSON 404 handler in addition to the error middleware?",
+      "choice": "Yes — register a catch-all that returns 404 JSON before the error handler",
+      "reasoning": "Without it Express returns an HTML \"Cannot POST /foo\" body, which is inconsistent with the rest of the JSON API. The user asked for JSON error handling, and 404 is the most common error a client will hit.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/register-endpoint",
+      "createdAt": "2026-05-02T08:42:56.637Z"
+    },
+    {
+      "id": "d_moo3ig9vnaxg",
+      "question": "How to normalise email casing for uniqueness?",
+      "choice": "Lowercase the email at the application layer before findUnique and before storing",
+      "reasoning": "Simple and portable across DB collations. Alternative would be a citext column or a case-insensitive index, but those are Postgres-specific and require schema changes.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/register-endpoint",
+      "createdAt": "2026-05-02T08:44:34.147Z"
+    },
+    {
+      "id": "d_moo3ig9vwxcf",
+      "question": "How to resolve the registration TOCTOU race between findUnique and create?",
+      "choice": "Keep the findUnique pre-check for the common case AND catch Prisma P2002 inside the route to convert it to 409; also map P2002 in the global error middleware as a fallback",
+      "reasoning": "Pre-check avoids spending bcrypt CPU on duplicate emails in the common case, while the P2002 catch makes the race-condition path return a clean 409. Relying solely on the DB constraint would also work but would always burn a bcrypt hash before discovering the conflict.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/register-endpoint",
+      "createdAt": "2026-05-02T08:44:34.147Z"
+    },
+    {
+      "id": "d_moo3ig9v4fl8",
+      "question": "Maximum password length?",
+      "choice": "72 characters",
+      "reasoning": "Matches bcrypt's effective input limit so users aren't surprised by silent truncation, and prevents DoS from arbitrarily large password payloads being hashed.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/register-endpoint",
+      "createdAt": "2026-05-02T08:44:34.147Z"
     }
   ]
 }
