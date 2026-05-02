@@ -60,6 +60,26 @@
       "status": "open",
       "taskId": "moo3aibxlttc/bootstrap",
       "createdAt": "2026-05-02T08:40:36.013Z"
+    },
+    {
+      "id": "d_moo3e6abnlrr",
+      "question": "Use SQLite or Postgres for the Prisma datasource?",
+      "choice": "Postgres",
+      "reasoning": "The existing .env.example already specifies a postgresql:// DATABASE_URL, so matching that avoids breaking the established environment template.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/user-model",
+      "createdAt": "2026-05-02T08:41:14.579Z"
+    },
+    {
+      "id": "d_moo3e6abbl5v",
+      "question": "Use cuid or uuid for the User.id primary key?",
+      "choice": "cuid()",
+      "reasoning": "cuid() is Prisma's idiomatic default for string primary keys — shorter, URL-safe, and monotonic. Either would have been acceptable per the user's intent.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/user-model",
+      "createdAt": "2026-05-02T08:41:14.579Z"
     }
   ]
 }
