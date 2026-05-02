@@ -140,6 +140,36 @@
       "status": "open",
       "taskId": "moo3aibxlttc/register-endpoint",
       "createdAt": "2026-05-02T08:44:34.147Z"
+    },
+    {
+      "id": "d_moo3kh06gkml",
+      "question": "Should the login route reject too-short or too-long passwords with a 400, the same way /register does?",
+      "choice": "No — login uses a permissive schema (min 1, no max) and returns 401 for any credentials that don't match a real user/hash.",
+      "reasoning": "Enforcing register's password policy on login would (a) leak the policy and (b) break logins for existing users if the policy ever changes. The password just needs to be a non-empty string; correctness is decided by bcrypt.compare.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/login-endpoint",
+      "createdAt": "2026-05-02T08:46:08.406Z"
+    },
+    {
+      "id": "d_moo3kh06ssta",
+      "question": "How should the JWT helper handle a missing JWT_SECRET?",
+      "choice": "Throw at sign/verify time (lazy lookup of process.env.JWT_SECRET) rather than reading the secret once at module load.",
+      "reasoning": "Lazy lookup lets tests and dotenv configure the env after module imports resolve, and throwing prevents accidentally signing tokens with an empty/weak default secret.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/login-endpoint",
+      "createdAt": "2026-05-02T08:46:08.406Z"
+    },
+    {
+      "id": "d_moo3kh06h8od",
+      "question": "Run a dummy bcrypt.compare on the user-not-found path to equalise timing?",
+      "choice": "No — return 401 immediately when the user doesn't exist.",
+      "reasoning": "The error response is identical in both cases and account enumeration via timing on a single endpoint isn't a meaningful threat here; the added complexity (and a hard-coded dummy hash) isn't justified. Easy to add later if desired.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/login-endpoint",
+      "createdAt": "2026-05-02T08:46:08.406Z"
     }
   ]
 }
