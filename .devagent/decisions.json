@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "id": "d_moo3bw78ztnt",
+      "question": "Which TypeScript target/module settings to use for the scaffold?",
+      "choice": "target ES2020, module commonjs, strict mode on, output to dist/, source maps on",
+      "reasoning": "CommonJS + ES2020 is the most compatible default for Node 18/20 with ts-node and Jest/ts-jest without ESM headaches. Strict mode is the modern default.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/bootstrap",
+      "createdAt": "2026-05-02T08:39:28.196Z"
+    },
+    {
+      "id": "d_moo3bw789b0g",
+      "question": "Should src/index.ts call app.listen() unconditionally, or guard it for testability?",
+      "choice": "Guard with `if (require.main === module)` and export the app as default",
+      "reasoning": "This lets supertest import the app without binding a port, which is the standard pattern for Jest + supertest integration tests.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/bootstrap",
+      "createdAt": "2026-05-02T08:39:28.196Z"
+    },
+    {
+      "id": "d_moo3bw78d3hs",
+      "question": "Add a /health endpoint to the minimal Express app?",
+      "choice": "Yes — a single GET /health returning {status: \"ok\"}",
+      "reasoning": "Gives the scaffold something verifiable end-to-end (and a target for the first supertest test) without implementing any domain logic.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/bootstrap",
+      "createdAt": "2026-05-02T08:39:28.196Z"
+    },
+    {
+      "id": "d_moo3bw784vat",
+      "question": "Default PORT when not set in environment?",
+      "choice": "3000",
+      "reasoning": "Common Node/Express default; matches the value placed in .env.example.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/bootstrap",
+      "createdAt": "2026-05-02T08:39:28.196Z"
+    },
+    {
+      "id": "d_moo3dcj1h2ab",
+      "question": "How to handle the legacy root-level index.js shim?",
+      "choice": "Keep index.js but wrap the require in try/catch so a missing dist/ does not throw MODULE_NOT_FOUND",
+      "reasoning": "Reviewer flagged the unconditional require as brittle. Outright deletion is also reasonable, but keeping a guarded shim preserves backward compatibility with any tooling that resolves the repo root and degrades gracefully when dist/ has not been built.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/bootstrap",
+      "createdAt": "2026-05-02T08:40:36.013Z"
+    },
+    {
+      "id": "d_moo3dcj1kohj",
+      "question": "How to satisfy Jest's tests/ root without leaving an empty directory error?",
+      "choice": "Create tests/.gitkeep so the directory exists in git, and keep both src and tests in jest roots",
+      "reasoning": "Preserves the conventional split between unit tests in src/ and integration tests in tests/, while ensuring Jest can resolve both roots on a fresh clone.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/bootstrap",
+      "createdAt": "2026-05-02T08:40:36.013Z"
+    }
+  ]
+}
