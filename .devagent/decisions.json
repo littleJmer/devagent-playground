@@ -170,6 +170,36 @@
       "status": "open",
       "taskId": "moo3aibxlttc/login-endpoint",
       "createdAt": "2026-05-02T08:46:08.406Z"
+    },
+    {
+      "id": "d_moo3ndbkfv8n",
+      "question": "When the JWT is valid but the referenced user no longer exists in the DB, what status code should /auth/me return?",
+      "choice": "401 Unauthorized (rather than 404 Not Found)",
+      "reasoning": "A token whose subject was deleted is effectively a stale credential, so 401 communicates \"this token isn't usable\" rather than leaking account-lifecycle state via a 404. Either is defensible; 404 would also be reasonable.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/auth-middleware",
+      "createdAt": "2026-05-02T08:48:23.600Z"
+    },
+    {
+      "id": "d_moo3ndbk66qo",
+      "question": "Where should the requireAuth middleware live and what name should it export?",
+      "choice": "src/middleware/requireAuth.ts exporting a named `requireAuth` (and a default export of the same)",
+      "reasoning": "User specified the path/filename. Providing both named and default exports keeps import flexibility without forcing a convention on future routes.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/auth-middleware",
+      "createdAt": "2026-05-02T08:48:23.600Z"
+    },
+    {
+      "id": "d_moo3ndbkwpl0",
+      "question": "How should requireAuth shape the augmented Request.user — separate fields, or reuse jwt payload claims directly?",
+      "choice": "A dedicated `Express.UserPayload { id: string; email: string }` shape, mapping JWT `sub` → `id`",
+      "reasoning": "The user explicitly asked for `req.user = { id, email }`. Mapping `sub` (JWT standard claim) to `id` (domain term) keeps route handlers free of JWT vocabulary and matches how `/auth/me` queries Prisma by `id`.",
+      "alternatives": [],
+      "status": "open",
+      "taskId": "moo3aibxlttc/auth-middleware",
+      "createdAt": "2026-05-02T08:48:23.600Z"
     }
   ]
 }

@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { Prisma } from '@prisma/client';
 import prisma from '../lib/prisma';
 import { signToken } from '../lib/jwt';
+import { requireAuth } from '../middleware/requireAuth';
 
 const router = Router();
 
@@ -123,6 +124,38 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction) =>
       token,
       user: { id: user.id, email: user.email },
     });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get('/me', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    // requireAuth guarantees req.user is set, but TypeScript still sees it as
+    // optional via the global Request augmentation.
+    if (!req.user) {
+      return res.status(401).json({
+        error: 'Unauthorized',
+        message: 'Not authenticated',
+      });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.id },
+      select: { id: true, email: true, createdAt: true },
+    });
+
+    // The token was valid but the underlying user no longer exists (e.g.
+    // deleted account). Treat this as unauthenticated rather than 404 to
+    // avoid leaking lifecycle state to a stale-token holder.
+    if (!user) {
+      return res.status(401).json({
+        error: 'Unauthorized',
+        message: 'User no longer exists',
+      });
+    }
+
+    return res.status(200).json(user);
   } catch (err) {
     return next(err);
   }
